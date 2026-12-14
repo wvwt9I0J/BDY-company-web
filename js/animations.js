@@ -145,7 +145,7 @@
   renderEye();
 
   if (!anime) {
-    console.error('[bdy] Anime.js yüklenemedi. npm install komutunu çalıştırın.');
+    console.error('[bdy] Anime.js yüklenemedi. vendor/animejs/anime.umd.min.js dosyasını kontrol edin.');
     return;
   }
 
