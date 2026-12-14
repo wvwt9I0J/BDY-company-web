@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BDY Software Company — 2024 den beri Hikâyemiz</title>
+  <meta name="description" content="BDY Software Company — yüksek performanslı yazılım, bot, otomasyon ve web çözümleri. GitHub tabanlı, dinamik ve iş bitirici.">
+  <meta property="og:title" content="BDY Software Company ">
+  <meta property="og:description" content="Fikirler, kodlar ve hayata geçen projeler. BDY Software'ın üretim hikâyesi.">
+  <meta property="og:image" content="resim/bdy-logo-negative.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="resim/bdy-logo-negative.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div id="boot" aria-label="BDY Software açılış animasyonu">
+    <video id="bootVideo" muted playsinline preload="auto" aria-hidden="true">
+      <source src="video/WhatsApp%20Video%202026-12-08%20at%2000.54.07.mp4" type="video/mp4">
+    </video>
+    <canvas id="bootAscii" aria-hidden="true"></canvas>
+    <div class="boot-topline" aria-hidden="true">
+      <span>BDY SOFTWARE</span>
+      <span>VISUAL SYSTEM / 01</span>
+    </div>
+    <div class="boot-bottomline">
+      <span aria-hidden="true"><i></i> DIGITAL STUDIO · MUĞLA</span>
+      <button id="bootSkip" type="button">Atla <span aria-hidden="true">↗</span></button>
+    </div>
+  </div>
+
+  <!-- ══════════ NAV ══════════ -->
+  <nav id="nav">
+    <a class="brand" href="#top">
+      <img src="resim/bdy-logo-negative.png" alt="BDY Software Company" width="102" height="44">
+    </a>
+    <div id="navLinks">
+      <a href="#hizmetler">hizmetler</a>
+      <a href="#projeler">projeler</a>
+      <a href="#surec">süreç</a>
+      <a href="#cli">terminal</a>
+      <a href="#ortaklar">ortaklar</a>
+      <a href="#sosyal">sosyal</a>
+      <a href="#iletisim">iletişim</a>
+    </div>
+    <div class="nav-cta">
+      <a class="icon-btn" href="https://github.com/wvwt9I0Jgh" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      </a>
+      <a class="icon-btn" href="https://www.instagram.com/bdysoftwareco/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.6 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.74.07-2.42.11-3.55 1.26-3.66 3.66C3.54 8.98 3.53 9.33 3.53 12s.01 3.02.07 4.27c.11 2.4 1.24 3.55 3.66 3.66 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c2.42-.11 3.55-1.26 3.66-3.66.06-1.25.07-1.6.07-4.27s-.01-3.02-.07-4.27c-.11-2.4-1.24-3.55-3.66-3.66C15.5 4.01 15.15 4 12 4zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zm5.14-3.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>
+      </a>
+      <button id="navToggle" aria-label="Menü" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <!-- ══════════ HERO ══════════ -->
+  <header id="top">
+    <figure class="hero-film" aria-hidden="true">
+      <video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="resim/bdy-logo-negative.png">
+        <source src="video/WhatsApp%20Video%202026-12-08%20at%2000.54.07.mp4" type="video/mp4">
+      </video>
+      <figcaption>BDY SOFTWARE <span>2024 / STUDIO REEL</span></figcaption>
+    </figure>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-main">
+        <div class="chip"><span class="dot"></span> BDY WRAPPED <span class="sep">·</span> 2024 <span class="sep">·</span> <span class="pg">~/bdy</span></div>
+        <h1 class="hero-h1">2024’den beri neler<br><span class="hl">inşa ettik?</span></h1>
+        <p class="hero-sub">Yılın kısa özeti: fikirler, kodlar ve hayata geçen projeler. BDY Software’ın üretim hikâyesine göz at.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projeler"><span>↘</span> Projeleri keşfet</a>
+          <a class="btn btn-ghost" href="#iletisim">Birlikte çalışalım <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap hero-film-wrap">
+      <div class="hero-side-note"><span class="dot dot-g"></span> Muğla'dan, dijital dünyaya. <span id="statRepos">--</span> açık repo</div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">▼ kaydır</div>
+  </header>
+
+  <!-- ══════════ HİZMETLER ══════════ -->
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/01</span>
+        <h2 class="sec-title">HİZMETLER</h2>
+        <p class="sec-desc">Girişiminizi ve işinizi geleceğe taşıyan çözümler. Minimal arayüz, maksimum performans.</p>
+      </div>
+      <div class="cards-4">
+        <article class="card reveal">
+          <span class="card-idx">01</span>
+          <svg class="pico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M1 1h10v1H1zM1 2h10v1H1zM1 4h10v6H1zM2 5h3v1H2zM2 7h8v1H2zM2 9h5v1H2zM8 5h2v1H8z"/></svg>
+          <h3>WEB TASARIM &amp; FULL-STACK</h3>
+          <p>Hızlı, ölçeklenebilir ve modern web siteleri, web uygulamaları. Figma ile tasarlanır, kodla hayata geçer.</p>
+          <div class="tags"><span>react</span><span>node.js</span><span>figma</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="card-idx">02</span>
+          <svg class="pico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M5 0h2v2H5zM2 2h8v6H2zM3 4h1v1H3zM8 4h1v1H8zM4 6h4v1H4zM1 3H0v3h1zM11 3h1v3h-1zM4 9h1v2H4zM7 9h1v2H7z"/></svg>
+          <h3>BOT &amp; OTOMASYON</h3>
+          <p>İş süreçlerinizi hızlandıran, 7/24 kesintisiz çalışan akıllı bot, scraper ve veri sistemleri.</p>
+          <div class="tags"><span>python</span><span>selenium</span><span>api</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="card-idx">03</span>
+          <svg class="pico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 2h1v1H3v6h2v1H2V2h2zM8 2h2v8H8V9h1V3H8V2zM5 4h1v1H5zM6 5h1v1H6zM4 6h1v1H4zM5 8h1v1H5z"/></svg>
+          <h3>ÖZEL SCRIPT</h3>
+          <p>İhtiyacınıza özel, hafif ve optimize edilmiş fonksiyonel yazılımlar. Gereksiz hiçbir şey yok.</p>
+          <div class="tags"><span>script</span><span>otomasyon</span><span>cli</span></div>
+        </article>
+        <article class="card reveal">
+          <span class="card-idx">04</span>
+          <svg class="pico" viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M2 10h1v1H2zM3 9h1v1H3zM4 8h1v1H4zM5 6h1v2H5zM6 4h1v4H6zM7 2h1v6H7zM8 4h1v3H8zM9 5h1v1H9zM10 3h1v1h-1zM2 3h1v1H2zM1 2h1v1H1zM0 1h1v1H0z"/></svg>
+          <h3>YAZILIM GİRİŞİMLERİ</h3>
+          <p>Ölçeklenebilir, güçlü ve modern full-stack dijital dönüşüm. Fikrinizi ürüne dönüştürüyoruz.</p>
+          <div class="tags"><span>mvp</span><span>saas</span><span>girişim</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PROJELER (CANLI GITHUB) ══════════ -->
+  <section id="projeler">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/02</span>
+        <h2 class="sec-title">PROJELER</h2>
+        <p class="sec-desc">Doğrudan GitHub'dan <strong>canlı</strong> çekilir — yeni bir repo push'ladığınızda burada belirir.</p>
+      </div>
+      <div class="live-bar reveal">
+        <span class="dot dot-g blink"></span> <code>GET api.github.com/users/wvwt9I0Jgh/repos</code>
+        <span class="live-meta" id="repoMeta">bağlanıyor…</span>
+        <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">tümünü gör →</a>
+      </div>
+      <div id="repoGrid" class="repo-grid">
+        <div id="repoStatus" class="repo-status"><span class="pg">[▓▓▓░░░░░░░]</span> depolar çekiliyor…</div>
+      </div>
+      <div id="repoError" class="repo-error" hidden>
+        <span class="pp">[!]</span> canlı bağlantı kurulamadı.
+        <button id="repoRetry" class="btn btn-ghost btn-sm">$ yeniden dene</button>
+        <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">github'da aç →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SÜREÇ ══════════ -->
+  <section id="surec">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/03</span>
+        <h2 class="sec-title">SÜREÇ</h2>
+        <p class="sec-desc">İşbirliği sürecimiz: fikirden teslime 4 adım.</p>
+      </div>
+      <ol class="pipe">
+        <li class="pipe-step reveal"><span class="pipe-n">01</span><h3>fonk: <em>fikir_ve_analiz()</em></h3><p>İhtiyacı dinliyoruz, kapsamı netleştiriyoruz.</p></li>
+        <li class="pipe-step reveal"><span class="pipe-n">02</span><h3>fonk: <em>figma_ile_tasarim()</em></h3><p>Arayüz Figma'da tasarlanır, onay sizden alınır.</p></li>
+        <li class="pipe-step reveal"><span class="pipe-n">03</span><h3>fonk: <em>gelistirme_kodlama()</em></h3><p>Temiz kod, düzenli commit'ler, şeffaf ilerleme.</p></li>
+        <li class="pipe-step reveal"><span class="pipe-n">04</span><h3>fonk: <em>test_ve_teslim()</em></h3><p>Test edilir, teslim edilir, canlıya alınır.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══════════ İNTERAKTİF TERMİNAL ══════════ -->
+  <section id="cli">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/04</span>
+        <pre class="ascii-h" aria-hidden="true">██████╗ ██████╗ ██╗   ██╗      ██████╗██╗     ██╗
+██╔══██╗██╔══██╗╚██╗ ██╔╝     ██╔════╝██║     ██║
+██████╔╝██║  ██║ ╚████╔╝█████╗██║     ██║     ██║
+██╔══██╗██║  ██║  ╚██╔╝ ╚════╝██║     ██║     ██║
+██████╔╝██████╔╝   ██║        ╚██████╗███████╗██║
+╚═════╝ ╚═════╝    ╚═╝         ╚═════╝╚══════╝╚═╝</pre>
+        <h2 class="ascii-fallback">BDY-CLI</h2>
+        <p class="sec-desc">Bizimle tanışmanın en hızlı yolu: gerçek bir terminal. <code>yardim</code> yazıp Enter'a basın.</p>
+      </div>
+      <div class="term reveal" id="term">
+        <div class="term-bar">
+          <span class="t-dot t-r"></span><span class="t-dot t-y"></span><span class="t-dot t-g"></span>
+          <span class="term-title">guest@bdy: ~ — bdy-cli v2.6</span>
+        </div>
+        <div class="term-body" id="termBody">
+          <div id="termOut" class="term-out" aria-live="polite"></div>
+          <div class="term-line">
+            <label class="term-ps1" for="termInput"><span class="prompt-g">guest@bdy</span><span class="prompt-c">:~$</span></label>
+            <input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal komut girişi">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ STÜDYO ══════════ -->
+  <section id="studio">
+    <div class="wrap studio-grid">
+      <div class="studio-text reveal">
+        <span class="sec-idx">~/05</span>
+        <h2 class="sec-title">STÜDYO</h2>
+        <p class="big-line">GitHub tabanlı, dinamik ve <span class="hl">iş bitirici</span> bir ekip.</p>
+        <p>BDY Software'da her fikir kod'a dönüşür. Sıkı, minimal arayüzler; grafiğin bulunmadığı yerde performans konuşur. Sürecin tamamı şeffaftır — her şey commit'lerde, her adım görülebilir.</p>
+        <ul class="studio-list">
+          <li><span class="pg">&gt;</span> minimal arayüz, maksimum performans</li>
+          <li><span class="pg">&gt;</span> her proje GitHub'da, her adım görünür</li>
+          <li><span class="pg">&gt;</span> 7/24 çalışan sistemler, ölü kod yok</li>
+        </ul>
+      </div>
+      <div class="counters reveal">
+        <div class="counter"><span class="c-num" id="statRepos2" data-count="0">0</span><span class="c-lbl">canlı repo<em id="repoNote">github'dan</em></span></div>
+        <div class="counter"><span class="c-num" data-count="7">0</span><span class="c-lbl">7/24<em>kesintisiz</em></span></div>
+        <div class="counter"><span class="c-num" data-count="100" data-suffix="%">0</span><span class="c-lbl">şeffaf süreç<em>commit bazlı</em></span></div>
+        <div class="counter"><span class="c-num" data-count="24" data-suffix="sa">0</span><span class="c-lbl">dönüş süresi<em>max</em></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ ORTAKLAR & DESTEKÇİLER ══════════ -->
+  <section id="ortaklar">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/06</span>
+        <h2 class="sec-title">ORTAKLARIMIZ <span class="hl">&amp; DESTEKÇİLERİMİZ</span></h2>
+        <p class="sec-desc">BDY Software'ın yanında olan ortaklarımızı ve destekçilerimizi tanıyın.</p>
+      </div>
+      <div class="partner-grid">
+        <article class="partner-card" aria-label="Can, codedByCan">
+          <span class="partner-node"><span>NODE_01</span><i></i> LINKED</span>
+          <span class="partner-card-scan" aria-hidden="true"></span>
+          <div class="partner-card__face">
+            <div class="partner-profile">
+              <div class="partner-avatar-stage">
+                <span class="partner-avatar-orbit partner-avatar-orbit--outer" aria-hidden="true"></span>
+                <span class="partner-avatar-orbit partner-avatar-orbit--inner" aria-hidden="true"></span>
+                <img class="partner-avatar" src="assets/partner-can.png" alt="Can'ın profil fotoğrafı" width="112" height="112" loading="lazy">
+              </div>
+              <div class="partner-identity">
+                <span class="partner-role">ORTAK / NODE 01</span>
+                <h3>Can</h3>
+                <span class="partner-handle">codedByCan</span>
+              </div>
+            </div>
+            <div class="partner-links">
+              <a class="partner-link" href="https://github.com/codedByCan" target="_blank" rel="noopener">
+                <span>GitHub</span><span class="partner-link-note">codedByCan</span><span class="partner-arrow">↗</span>
+              </a>
+              <a class="partner-link" href="https://www.youtube.com/@quickpanelnet/videos" target="_blank" rel="noopener">
+                <span>YouTube</span><span class="partner-link-note">QuickPanel</span><span class="partner-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        <article class="partner-card partner-card--agency" aria-label="03 Ajans, den1slv">
+          <span class="partner-node"><span>NODE_02</span><i></i> LINKED</span>
+          <span class="partner-card-scan" aria-hidden="true"></span>
+          <div class="partner-card__face">
+            <div class="partner-profile">
+              <div class="partner-avatar-stage partner-avatar-stage--logo">
+                <span class="partner-avatar-orbit partner-avatar-orbit--outer" aria-hidden="true"></span>
+                <span class="partner-avatar-orbit partner-avatar-orbit--inner" aria-hidden="true"></span>
+                <img class="partner-avatar partner-avatar--logo" src="assets/partner-03ajans.png" alt="03 Ajans logosu" width="190" height="112" loading="lazy">
+              </div>
+              <div class="partner-identity">
+                <span class="partner-role">ORTAK &amp; DESTEKÇİ</span>
+                <h3>03 Ajans</h3>
+                <span class="partner-handle">den1slv</span>
+              </div>
+            </div>
+            <div class="partner-links">
+              <a class="partner-link" href="https://03ajans.com/" target="_blank" rel="noopener">
+                <span>Web sitesi</span><span class="partner-link-note">03ajans.com</span><span class="partner-arrow">↗</span>
+              </a>
+              <a class="partner-link" href="https://www.instagram.com/03ajans/?hl=tr" target="_blank" rel="noopener">
+                <span>Instagram</span><span class="partner-link-note">03ajans</span><span class="partner-arrow">↗</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ SOSYAL — CANLI INSTAGRAM ══════════ -->
+  <section id="sosyal">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-idx">~/07</span>
+        <h2 class="sec-title">SOSYAL</h2>
+        <p class="sec-desc">Geliştirme notları ve yeni paylaşımlar @bdysoftwareco hesabında.</p>
+      </div>
+      <div class="live-bar reveal">
+        <span class="dot dot-p blink"></span> <code>@bdysoftwareco</code>
+        <span class="live-meta" id="igMeta">profil bağlantısı hazır</span>
+        <a class="live-link" href="https://www.instagram.com/bdysoftwareco/" target="_blank" rel="noopener">profili aç →</a>
+      </div>
+      <div id="igGrid" class="ig-grid">
+        <div class="ig-fallback">
+          <img src="assets/logo_small.jpg" alt="BDY Software logosu" width="112" height="112">
+          <span class="hand">@bdysoftwareco</span>
+          <span>Geliştirme notları ve güncel paylaşımlar<br>Instagram profilimizde.</span>
+          <a class="ig-btn" href="https://www.instagram.com/bdysoftwareco/" target="_blank" rel="noopener">▣ Instagram'da Aç</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ İLETİŞİM ══════════ -->
+  <section id="iletisim">
+    <canvas class="contact-fluid" id="contactFluidCanvas" aria-hidden="true"></canvas>
+    <div class="contact-eye" aria-hidden="true">
+      <pre class="ascii-eye" id="asciiEye"></pre>
+    </div>
+    <pre class="watermark" aria-hidden="true">██████╗ ██████╗ ██╗   ██╗
+██╔══██╗██╔══██╗╚██╗ ██╔╝
+██████╔╝██║  ██║ ╚████╔╝
+██╔══██╗██║  ██║  ╚██╔╝
+██████╔╝██████╔╝   ██║
+╚═════╝ ╚═════╝    ╚═╝</pre>
+    <div class="wrap contact-inner">
+      <p class="term-line-demo reveal"><span class="pg">guest@bdy</span><span class="pp">:~$</span> <span id="typedContact"></span><span class="caret">▌</span></p>
+      <h2 class="contact-h reveal">BİZE <span class="hl">ULAŞIN</span></h2>
+      <p class="sec-desc reveal">DM üzerinden yazın ya da GitHub'daki projelerimizi inceleyin. 24 saat içinde dönüş yapıyoruz.</p>
+      <div class="contact-cards reveal">
+        <a class="contact-card" href="https://www.instagram.com/bdysoftwareco/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.6 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.74.07-2.42.11-3.55 1.26-3.66 3.66C3.54 8.98 3.53 9.33 3.53 12s.01 3.02.07 4.27c.11 2.4 1.24 3.55 3.66 3.66 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c2.42-.11 3.55-1.26 3.66-3.66.06-1.25.07-1.6.07-4.27s-.01-3.02-.07-4.27c-.11-2.4-1.24-3.55-3.66-3.66C15.5 4.01 15.15 4 12 4zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zm5.14-3.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>
+          <div><strong>Instagram DM</strong><span>@bdysoftwareco — en hızlı kanal</span></div>
+          <span class="arrow">→</span>
+        </a>
+        <a class="contact-card" href="https://github.com/wvwt9I0Jgh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+          <div><strong>GitHub</strong><span>@wvwt9I0Jgh — kodlarımız burada</span></div>
+          <span class="arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ FOOTER ══════════ -->
+  <footer>
+    <div class="wrap foot-grid">
+      <span class="foot-brand">bdy<span class="pp">~</span><span class="pg">$</span> <span class="foot-brand-sub">software company</span></span>
+      <div class="foot-links">
+        <a href="#hizmetler">hizmetler</a><a href="#projeler">projeler</a><a href="#surec">süreç</a><a href="#cli">terminal</a><a href="#ortaklar">ortaklar</a><a href="#sosyal">sosyal</a><a href="#iletisim">iletişim</a>
+      </div>
+      <div class="foot-meta">
+        <span>© <span id="year">2024</span> BDY Software Company</span>
+        <span id="syncTime">son veri senkronu: --:--:--</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="node_modules/animejs/dist/bundles/anime.umd.min.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/terminal.js"></script>
+  <script type="module" src="js/three-fluid.js"></script>
+</body>
+</html>

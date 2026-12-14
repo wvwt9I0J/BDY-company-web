@@ -1,0 +1,17 @@
+{
+  "name": "bdy_company-site",
+  "version": "1.0.0",
+  "description": "El yapımı, şablon değil. Terminal / pixel estetiğinde tek sayfalık kurumsal site.\r Saf HTML + CSS + JavaScript — build gerektirmez, sunucu gerekmez.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "animejs": "^5.0.1",
+    "three": "^0.187.0"
+  }
+}
