@@ -125,6 +125,7 @@ import * as THREE from '../vendor/three/three.module.js';
   scene.add(plane);
 
   const draw = () => renderer.render(scene, camera);
+  const pointer = { x: 0.5, y: 0.5, strength: 0.16, tx: 0.5, ty: 0.5, ts: 0.16 };
   let inViewport = false;
   let running = false;
   let frameId = 0;
@@ -161,8 +162,17 @@ import * as THREE from '../vendor/three/three.module.js';
     frameId = window.requestAnimationFrame(renderFrame);
     if (now - lastFrame < 33) return;
 
-    uniforms.uTime.value += Math.min((now - lastFrame) / 1000, 0.05);
+    const dt = Math.min((now - lastFrame) / 1000, 0.05);
+    uniforms.uTime.value += dt;
     lastFrame = now;
+
+    // İmleci her olayda yeni animasyon oluşturmadan yumuşakça takip et
+    const ease = 1 - Math.exp(-dt * 6);
+    pointer.x += (pointer.tx - pointer.x) * ease;
+    pointer.y += (pointer.ty - pointer.y) * ease;
+    pointer.strength += (pointer.ts - pointer.strength) * ease;
+    uniforms.uPointer.value.set(pointer.x, pointer.y);
+    uniforms.uPointerStrength.value = pointer.strength;
     draw();
   }
 
@@ -193,39 +203,18 @@ import * as THREE from '../vendor/three/three.module.js';
     start();
   }
 
-  const pointer = { x: 0.5, y: 0.5, strength: 0.16 };
   section.addEventListener('pointermove', event => {
     if (reducedMotion) return;
     const bounds = section.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = 1 - (event.clientY - bounds.top) / bounds.height;
-
-    window.anime.animate(pointer, {
-      x,
-      y,
-      strength: 0.9,
-      duration: 520,
-      ease: 'out(3)',
-      onUpdate: () => {
-        uniforms.uPointer.value.set(pointer.x, pointer.y);
-        uniforms.uPointerStrength.value = pointer.strength;
-      },
-    });
+    pointer.tx = (event.clientX - bounds.left) / bounds.width;
+    pointer.ty = 1 - (event.clientY - bounds.top) / bounds.height;
+    pointer.ts = 0.9;
   });
 
   section.addEventListener('pointerleave', () => {
-    if (reducedMotion) return;
-    window.anime.animate(pointer, {
-      x: 0.5,
-      y: 0.5,
-      strength: 0.16,
-      duration: 800,
-      ease: 'out(3)',
-      onUpdate: () => {
-        uniforms.uPointer.value.set(pointer.x, pointer.y);
-        uniforms.uPointerStrength.value = pointer.strength;
-      },
-    });
+    pointer.tx = 0.5;
+    pointer.ty = 0.5;
+    pointer.ts = 0.16;
   });
 
   document.addEventListener('visibilitychange', () => {

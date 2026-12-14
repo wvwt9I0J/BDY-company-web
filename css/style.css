@@ -1175,30 +1175,23 @@ body {
   opacity: .7;
   will-change: transform, opacity;
 }
+.contact-eye::before {
+  content: "";
+  position: absolute;
+  inset: 18% 22%;
+  background: radial-gradient(ellipse at center, rgba(245,234,240,.07), rgba(225,78,202,.06) 42%, transparent 70%);
+  pointer-events: none;
+}
 .ascii-eye {
+  /* Canvas — font değerleri JS tarafından ölçülüp karakter ızgarası için kullanılır */
+  position: relative;
+  display: block;
   margin: 0;
-  color: #f5eaf0;
   font: 700 clamp(7px, 1vw, 14px)/.88 var(--mono);
   letter-spacing: -.3px;
-  text-align: center;
-  white-space: pre;
   user-select: none;
-  transform-origin: center;
-  text-shadow: 0 0 18px rgba(245,234,240,.2), 0 0 42px rgba(225,78,202,.14);
+  pointer-events: none;
 }
-.ascii-char--texture { color: rgba(226,74,103,.72); }
-.ascii-char--shadow { color: #7d1c35; }
-.ascii-char--lid { color: #ff526d; text-shadow: 0 0 9px rgba(255,50,82,.6); }
-.ascii-char--sclera { color: #f1e9ed; text-shadow: 0 0 8px rgba(255,240,247,.35); }
-.ascii-char--sclera-shadow { color: #b7a3b2; }
-.ascii-char--vein { color: #b72b4b; }
-.ascii-char--iris { color: #e53955; text-shadow: 0 0 8px rgba(241,45,77,.55); }
-.ascii-char--iris-ring { color: #ff8ea2; text-shadow: 0 0 8px rgba(225,78,202,.6); }
-.ascii-char--iris-line { color: #bf3d68; }
-.ascii-char--iris-light { color: #ff7b88; }
-.ascii-char--iris-dark { color: #941b37; }
-.ascii-char--pupil { color: #09070e; text-shadow: 0 0 8px rgba(0,0,0,.8); }
-.ascii-char--glint { color: #fff7f4; text-shadow: 0 0 10px #ff8b98; }
 @media (max-width: 680px) {
   #iletisim { min-height: 720px; }
   .contact-inner { padding-top: 280px; padding-bottom: 42px; }
