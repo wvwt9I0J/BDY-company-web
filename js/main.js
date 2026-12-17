@@ -412,7 +412,7 @@ function renderRepos({ user, repos }) {
 
 function renderRepoError() {
   const status = $('#repoStatus'), err = $('#repoError');
-  if (status) status.innerHTML = '<span class="pp">[!]</span> canlı bağlantı kurulamadı.';
+  if (status) status.hidden = true;
   if (err) err.hidden = false;
 }
 

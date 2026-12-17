@@ -50,6 +50,7 @@ body {
 a { color: inherit; text-decoration: none; }
 img { display: block; }
 code { font-family: var(--mono); }
+[hidden] { display: none !important; }
 
 .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
 
@@ -485,6 +486,7 @@ section { position: relative; z-index: 1; padding: 100px 0; }
   padding: 34px; text-align: center; background: rgba(13, 9, 25, .5);
 }
 .repo-error { border-color: rgba(255, 93, 122, .4); display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.repo-error[hidden] { display: none; }
 
 /* ═══════════ SÜREÇ ═══════════ */
 .pipe { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: step; }
