@@ -9,11 +9,13 @@
   const body = document.getElementById('termBody');
   if (!out || !input || !body) return;
 
-  const C = window.BDY?.CONFIG || { githubUser: 'wvwt9I0Jgh', instagramUser: 'bdysoftwareco' };
+  const C = window.BDY?.CONFIG || { githubUser: 'wvwt9I0Jgh', githubUsers: ['wvwt9I0Jgh', 'wvwt9I0J'], instagramUser: 'bdysoftwareco' };
   const esc = window.BDY?.esc || (s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])));
-  const GH = `https://github.com/${C.githubUser}`;
+  const GH_USERS = C.githubUsers || [C.githubUser || 'wvwt9I0Jgh'];
+  const GH = `https://github.com/${GH_USERS[0]}`;
   const IG = `https://www.instagram.com/${C.instagramUser}/`;
   const link = (href, label) => `<a class="t-link" href="${href}" target="_blank" rel="noopener">${label}</a>`;
+  const ghLinks = () => GH_USERS.map(u => link(`https://github.com/${u}`, '@' + u)).join(' · ');
 
   function print(html, cls = '') {
     const div = document.createElement('div');
@@ -87,7 +89,7 @@
     },
 
     async projeler() {
-      print(`<span class="t-dim">api.github.com/users/${esc(C.githubUser)}/repos sorgulanıyor…</span>`);
+      print(`<span class="t-dim">api.github.com üzerinden tüm depolar sorgulanıyor…</span>`);
       try {
         const { repos } = await window.BDY.fetchGithub();
         const top = repos.slice(0, 5);
@@ -95,14 +97,14 @@
         top.forEach(r => {
           print(`~/<span class="t-cmd">${esc(r.name)}</span> <span class="t-dim">[${esc(r.language || '—')} · ★${r.stargazers_count}]</span>\n   ${esc(r.description || 'açıklama yok')} ${link(r.html_url, '→ aç')}`);
         });
-        print(`\n<span class="t-ok">✓</span> son ${top.length} depo canlı çekildi — <span class="t-dim">geri kalanı için:</span> ${link(GH + '?tab=repositories', GH)}`);
+        print(`\n<span class="t-ok">✓</span> son ${top.length} depo canlı çekildi — <span class="t-dim">geri kalanı için:</span> ${ghLinks()}`);
       } catch (e) {
-        print(`<span class="t-err">✗ github'a ulaşılamadı (${esc(e.message)})</span> — ${link(GH, 'profili burada aç')}`);
+        print(`<span class="t-err">✗ github'a ulaşılamadı (${esc(e.message)})</span> — ${ghLinks()}`);
       }
     },
 
     github() {
-      print(`github profili: ${link(GH, '@' + C.githubUser)}\n<span class="t-dim">tüm projelerimiz orada — her şey herkese açık.</span>`);
+      print(`github profilleri: ${ghLinks()}\n<span class="t-dim">tüm projelerimiz orada — her şey herkese açık.</span>`);
     },
 
     instagram() {
@@ -125,7 +127,7 @@ Instagram: ${link('https://www.instagram.com/den1slv/?hl=tr', '@den1slv')}`);
 
     iletisim() {
       print(`en hızlı kanal:  instagram DM → ${link(IG, '@' + C.instagramUser)}
-kod tarafı:      github → ${link(GH, '@' + C.githubUser)}
+kod tarafı:      github → ${ghLinks()}
 dönüş süresi:    <span class="t-ok">≤ 24 saat</span>`);
     },
 

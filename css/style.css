@@ -846,7 +846,7 @@ section { position: relative; z-index: 1; padding: 100px 0; }
   line-height: 1.02; margin-bottom: 18px;
 }
 .contact-inner > .sec-desc { margin-inline: auto; color: #e4d9e3; }
-.contact-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 36px auto 0; max-width: 1000px; }
+.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px auto 0; max-width: 1120px; }
 .contact-card {
   display: flex; align-items: center; gap: 16px;
   background: var(--bg-3); border: 1px solid var(--line); border-radius: 14px;
@@ -889,6 +889,7 @@ footer { border-top: 1px solid var(--line); padding: 40px 0; position: relative;
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
   .sys-card { max-width: 440px; }
   .studio-grid { grid-template-columns: 1fr; gap: 36px; }
+  .contact-cards { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 680px) {

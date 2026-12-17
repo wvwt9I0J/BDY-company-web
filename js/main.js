@@ -6,9 +6,10 @@
 
 const CONFIG = {
   githubUser: 'wvwt9I0Jgh',
+  githubUsers: ['wvwt9I0Jgh', 'wvwt9I0J'],
   instagramUser: 'bdysoftwareco',
   // Pazarlama sitesinde görünmesini istemediğimiz depolar:
-  hideRepos: ['wvwt9I0Jgh', 'aaaa', 'aaaaaaaaa', 'gelcek'],
+  hideRepos: ['wvwt9I0Jgh', 'wvwt9I0J', 'aaaa', 'aaaaaaaaa', 'gelcek'],
   maxRepos: 9,
   cacheTTL: 10 * 60 * 1000, // 10 dk
 };
@@ -259,21 +260,55 @@ const LANG_COLORS = {
 
 async function fetchGithub(force = false) {
   if (!force) {
-    const c = readCache('bdy_gh');
+    const c = readCache('bdy_gh_v2');
     if (c) return c;
   }
-  const base = `https://api.github.com/users/${CONFIG.githubUser}`;
-  const [uRes, rRes] = await Promise.all([
-    timeoutFetch(base, { headers: { Accept: 'application/vnd.github+json' } }),
-    timeoutFetch(`${base}/repos?sort=pushed&per_page=100`, { headers: { Accept: 'application/vnd.github+json' } }),
-  ]);
-  if (!uRes.ok || !rRes.ok) throw new Error(`github api ${uRes.status}/${rRes.status}`);
-  const user = await uRes.json();
-  const repos = (await rRes.json())
-    .filter(r => !r.fork && !CONFIG.hideRepos.includes(r.name))
+  const accounts = CONFIG.githubUsers?.length ? CONFIG.githubUsers : [CONFIG.githubUser];
+  const headers = { Accept: 'application/vnd.github+json' };
+
+  const results = await Promise.allSettled(
+    accounts.map(async username => {
+      const base = `https://api.github.com/users/${username}`;
+      const [uRes, rRes] = await Promise.all([
+        timeoutFetch(base, { headers }),
+        timeoutFetch(`${base}/repos?sort=pushed&per_page=100`, { headers }),
+      ]);
+      if (!uRes.ok || !rRes.ok) throw new Error(`github api ${username} ${uRes.status}/${rRes.status}`);
+      return { user: await uRes.json(), repos: await rRes.json() };
+    })
+  );
+
+  const succeeded = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+  if (!succeeded.length) {
+    const firstErr = results.find(r => r.status === 'rejected')?.reason;
+    throw firstErr || new Error('github api error');
+  }
+
+  const users = succeeded.map(s => s.user);
+  const totalPublicRepos = users.reduce((sum, u) => sum + (u.public_repos || 0), 0);
+  const latestUpdatedAt = users
+    .map(u => u.updated_at)
+    .filter(Boolean)
+    .sort((a, b) => new Date(b) - new Date(a))[0] || '';
+
+  const seen = new Set();
+  const repos = succeeded
+    .flatMap(s => s.repos)
+    .filter(r => {
+      if (r.fork || CONFIG.hideRepos.includes(r.name)) return false;
+      const key = r.full_name || r.id;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    })
     .sort((a, b) => new Date(b.pushed_at) - new Date(a.pushed_at));
-  const data = { user, repos };
-  writeCache('bdy_gh', data);
+
+  const data = {
+    user: { public_repos: totalPublicRepos, updated_at: latestUpdatedAt },
+    users,
+    repos,
+  };
+  writeCache('bdy_gh_v2', data);
   return data;
 }
 
@@ -328,7 +363,7 @@ async function initGithub(force = false) {
     renderRepos(data);
   } catch (e) {
     console.warn('[bdy] github hatası:', e);
-    const cached = readCacheEvenIfStale('bdy_gh');
+    const cached = readCacheEvenIfStale('bdy_gh_v2');
     if (cached?.user && cached?.repos) {
       renderRepos(cached);
       const meta = $('#repoMeta');
