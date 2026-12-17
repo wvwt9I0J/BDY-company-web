@@ -931,7 +931,7 @@ section { position: relative; z-index: 1; padding: 100px 0; }
   line-height: 1.02; margin-bottom: 18px;
 }
 .contact-inner > .sec-desc { margin-inline: auto; color: #e4d9e3; }
-.contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 36px auto 0; max-width: 1120px; }
+.contact-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 36px auto 0; max-width: 760px; }
 .contact-card {
   display: flex; align-items: center; gap: 16px;
   background: var(--bg-3); border: 1px solid var(--line); border-radius: 14px;
