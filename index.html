@@ -47,12 +47,15 @@
       <a href="#iletisim">iletişim</a>
     </div>
     <div class="nav-cta">
-      <a class="icon-btn" href="https://github.com/wvwt9I0Jgh" target="_blank" rel="noopener" aria-label="GitHub (@wvwt9I0Jgh)" title="GitHub (@wvwt9I0Jgh)">
-        <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
-      <a class="icon-btn" href="https://github.com/wvwt9I0J" target="_blank" rel="noopener" aria-label="GitHub (@wvwt9I0J)" title="GitHub (@wvwt9I0J)">
-        <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-      </a>
+      <div class="gh-menu" id="ghMenu">
+        <button class="icon-btn gh-menu-btn" id="ghMenuBtn" type="button" aria-label="GitHub hesapları" aria-haspopup="true" aria-expanded="false" title="GitHub">
+          <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        </button>
+        <div class="gh-dropdown" role="menu">
+          <a class="gh-dropdown-item" href="https://github.com/wvwt9I0Jgh" target="_blank" rel="noopener" role="menuitem"><span><span class="pg">@</span>wvwt9I0Jgh</span><span class="gh-arrow">↗</span></a>
+          <a class="gh-dropdown-item" href="https://github.com/wvwt9I0J" target="_blank" rel="noopener" role="menuitem"><span><span class="pg">@</span>wvwt9I0J</span><span class="gh-arrow">↗</span></a>
+        </div>
+      </div>
       <a class="icon-btn" href="https://www.instagram.com/bdysoftwareco/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.6 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.15 2.27 8.42 2.21 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5.01-4.74.07-2.42.11-3.55 1.26-3.66 3.66C3.54 8.98 3.53 9.33 3.53 12s.01 3.02.07 4.27c.11 2.4 1.24 3.55 3.66 3.66 1.24.06 1.59.07 4.74.07s3.5-.01 4.74-.07c2.42-.11 3.55-1.26 3.66-3.66.06-1.25.07-1.6.07-4.27s-.01-3.02-.07-4.27c-.11-2.4-1.24-3.55-3.66-3.66C15.5 4.01 15.15 4 12 4zm0 3.06a4.94 4.94 0 1 1 0 9.88 4.94 4.94 0 0 1 0-9.88zm0 1.8a3.14 3.14 0 1 0 0 6.28 3.14 3.14 0 0 0 0-6.28zm5.14-3.1a1.15 1.15 0 1 1 0 2.3 1.15 1.15 0 0 1 0-2.3z"/></svg>
       </a>
@@ -138,7 +141,10 @@
       <div class="live-bar reveal">
         <span class="dot dot-g blink"></span> <code>GET api.github.com/bdy/repos</code>
         <span class="live-meta" id="repoMeta">bağlanıyor…</span>
-        <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">tümünü gör →</a>
+        <div class="live-links">
+          <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">@wvwt9I0Jgh ↗</a>
+          <a class="live-link" href="https://github.com/wvwt9I0J?tab=repositories" target="_blank" rel="noopener">@wvwt9I0J ↗</a>
+        </div>
       </div>
       <div id="repoGrid" class="repo-grid">
         <div id="repoStatus" class="repo-status"><span class="pg">[▓▓▓░░░░░░░]</span> depolar çekiliyor…</div>
@@ -146,7 +152,10 @@
       <div id="repoError" class="repo-error" hidden>
         <span class="pp">[!]</span> canlı bağlantı kurulamadı.
         <button id="repoRetry" class="btn btn-ghost btn-sm">$ yeniden dene</button>
-        <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">github'da aç →</a>
+        <div class="live-links">
+          <a class="live-link" href="https://github.com/wvwt9I0Jgh?tab=repositories" target="_blank" rel="noopener">@wvwt9I0Jgh ↗</a>
+          <a class="live-link" href="https://github.com/wvwt9I0J?tab=repositories" target="_blank" rel="noopener">@wvwt9I0J ↗</a>
+        </div>
       </div>
     </div>
   </section>

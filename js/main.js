@@ -87,64 +87,95 @@ function readCacheEvenIfStale(key) {
     return;
   }
 
-  const shades = ' .,:;!+*#%@';
+  const shades = " .'`^,:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
   let lastFrame = 0;
+  let viewWidth = 0;
+  let viewHeight = 0;
   let columns = 0;
   let rows = 0;
   let cellWidth = 0;
   let cellHeight = 0;
+  let offsetX = 0;
+  let offsetY = 0;
   let fontSize = 0;
 
   const resize = () => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    const vv = window.visualViewport;
+    viewWidth = Math.round(vv ? vv.width : window.innerWidth);
+    viewHeight = Math.round(vv ? vv.height : window.innerHeight);
+    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(viewWidth * ratio);
+    canvas.height = Math.round(viewHeight * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    fontSize = width < 600 ? 13 : 18;
-    cellHeight = fontSize * 1.28;
-    columns = Math.min(width < 600 ? 58 : 150, Math.ceil(width / (fontSize * 0.62)));
-    cellWidth = width / columns;
-    rows = Math.ceil(height / cellHeight);
+
+    const isMobile = viewWidth < 680;
+    fontSize = isMobile
+      ? Math.max(6.5, Math.min(8.5, viewWidth / 56))
+      : Math.max(9.5, Math.min(12.5, viewWidth / 128));
+    cellWidth = fontSize * 0.6;
+    cellHeight = fontSize * 0.96;
+
+    columns = Math.max(48, Math.min(isMobile ? 110 : 210, Math.floor(viewWidth / cellWidth)));
+    rows = Math.max(24, Math.min(isMobile ? 120 : 120, Math.floor(viewHeight / cellHeight)));
+    offsetX = (viewWidth - columns * cellWidth) / 2;
+    offsetY = (viewHeight - rows * cellHeight) / 2;
+
     sample.width = columns;
     sample.height = rows;
-    context.font = `${fontSize}px "JetBrains Mono", Consolas, monospace`;
+    sampleContext.imageSmoothingEnabled = true;
+    context.font = `700 ${fontSize}px "JetBrains Mono", Consolas, monospace`;
     context.textBaseline = 'top';
   };
 
   const render = timestamp => {
     if (overlay.classList.contains('done')) return;
     window.requestAnimationFrame(render);
-    if (timestamp - lastFrame < 50 || video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA) return;
+    if (
+      timestamp - lastFrame < 42 ||
+      video.readyState < HTMLMediaElement.HAVE_CURRENT_DATA ||
+      !video.videoWidth ||
+      !video.videoHeight
+    ) return;
     lastFrame = timestamp;
 
     sampleContext.clearRect(0, 0, columns, rows);
-    const imageAspect = (video.videoWidth / video.videoHeight) * (cellHeight / cellWidth);
-    const imageColumns = Math.min(columns, rows * imageAspect);
-    const imageRows = imageColumns / imageAspect;
+    const srcAspect = video.videoWidth / video.videoHeight;
+    const gridAspect = (columns * cellWidth) / (rows * cellHeight);
+    let drawCols = columns;
+    let drawRows = rows;
+    if (srcAspect > gridAspect) {
+      drawRows = (columns * cellWidth) / (srcAspect * cellHeight);
+    } else {
+      drawCols = (rows * cellHeight * srcAspect) / cellWidth;
+    }
     sampleContext.drawImage(
       video,
-      (columns - imageColumns) / 2,
-      (rows - imageRows) / 2,
-      imageColumns,
-      imageRows
+      (columns - drawCols) / 2,
+      (rows - drawRows) / 2,
+      drawCols,
+      drawRows
     );
     const pixels = sampleContext.getImageData(0, 0, columns, rows).data;
-    context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    context.clearRect(0, 0, viewWidth, viewHeight);
 
+    const shadeLen = shades.length;
     for (let row = 0; row < rows; row++) {
+      const py = offsetY + row * cellHeight;
       for (let column = 0; column < columns; column++) {
         const offset = (row * columns + column) * 4;
         const red = pixels[offset];
         const green = pixels[offset + 1];
         const blue = pixels[offset + 2];
         const brightness = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
-        if (brightness < 0.09) continue;
+        if (brightness < 0.06) continue;
 
-        const shadeIndex = Math.min(shades.length - 1, Math.floor(brightness * shades.length));
-        context.fillStyle = `rgb(${red},${green},${blue})`;
-        context.fillText(shades[shadeIndex], column * cellWidth, row * cellHeight);
+        const lum = Math.pow(brightness, 0.85);
+        const shadeIndex = Math.min(shadeLen - 1, Math.floor(lum * shadeLen));
+        const r = Math.min(255, Math.round(red * 1.12));
+        const g = Math.min(255, Math.round(green * 1.12));
+        const b = Math.min(255, Math.round(blue * 1.12));
+        context.fillStyle = `rgb(${r},${g},${b})`;
+        context.fillText(shades[shadeIndex], offsetX + column * cellWidth, py);
       }
     }
   };
@@ -155,9 +186,13 @@ function readCacheEvenIfStale(key) {
     if (event.key === 'Escape') finish();
   };
   window.addEventListener('resize', handleResize);
+  window.addEventListener('orientationchange', handleResize);
+  window.visualViewport?.addEventListener('resize', handleResize);
   document.addEventListener('keydown', handleKeydown);
   cleanup = () => {
     window.removeEventListener('resize', handleResize);
+    window.removeEventListener('orientationchange', handleResize);
+    window.visualViewport?.removeEventListener('resize', handleResize);
     document.removeEventListener('keydown', handleKeydown);
   };
   skipButton.addEventListener('click', finish);
@@ -165,6 +200,8 @@ function readCacheEvenIfStale(key) {
   video.addEventListener('error', finish, { once: true });
 
   window.requestAnimationFrame(render);
+  video.muted = true;
+  video.playsInline = true;
   video.playbackRate = 1.6;
   video.play().catch(finish);
 })();
@@ -172,14 +209,36 @@ function readCacheEvenIfStale(key) {
 /* ═══════════ NAV ═══════════ */
 (function nav() {
   const btn = $('#navToggle'), links = $('#navLinks');
-  if (!btn || !links) return;
-  btn.addEventListener('click', () => {
-    const open = links.classList.toggle('open');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-  links.addEventListener('click', e => {
-    if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
-  });
+  if (btn && links) {
+    btn.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+    });
+    links.addEventListener('click', e => {
+      if (e.target.tagName === 'A') { links.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+
+  const ghMenu = $('#ghMenu'), ghBtn = $('#ghMenuBtn');
+  if (ghMenu && ghBtn) {
+    ghBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = ghMenu.classList.toggle('open');
+      ghBtn.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', e => {
+      if (!ghMenu.contains(e.target)) {
+        ghMenu.classList.remove('open');
+        ghBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ghMenu.classList.remove('open');
+        ghBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 })();
 
 /* ═══════════ YAZI YAZMA EFEKTİ ═══════════ */
